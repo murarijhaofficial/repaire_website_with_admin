@@ -1,0 +1,43 @@
+.admin-ui {
+  min-height: 100vh;
+  background: #f1f5fa;
+  color: #10294a;
+  padding: clamp(16px, 4vw, 56px);
+}
+
+.admin-shell { width: min(1120px, 100%); margin: 0 auto; }
+.admin-shell h1, .admin-login h1 { font-size: clamp(1.75rem, 4vw, 2.75rem); margin: 1rem 0; }
+.admin-shell h2 { font-size: 1.35rem; margin: 0 0 1rem; }
+.admin-login { width: min(440px, 100%); margin: clamp(24px, 10vh, 110px) auto; }
+.admin-panel { background: #fff; border: 1px solid #d5e1ef; border-radius: 14px; padding: clamp(16px, 3vw, 28px); min-width: 0; }
+.admin-topbar, .admin-topbar nav, .admin-topbar-actions, .admin-pagination { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.admin-topbar { border-bottom: 1px solid #cad9eb; padding-bottom: 16px; justify-content: space-between; }
+.admin-name { font-weight: 700; }
+.admin-topbar a, .admin-sections a { padding: 8px 10px; border-radius: 8px; }
+.admin-topbar a:hover, .admin-sections a:hover, .admin-ui a[aria-current="page"] { background: #e0edff; color: #12427e; }
+.admin-content-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; align-items: start; }
+.admin-sections { display: grid; gap: 4px; padding: 10px; }
+.admin-form { display: grid; gap: 12px; }
+.admin-form .btn { justify-self: start; margin-top: 8px; }
+.admin-field { display: grid; gap: 5px; }
+.admin-form label, .admin-lead dt { font-weight: 700; }
+.admin-form input, .admin-form textarea { width: 100%; padding: 10px 12px; border: 1px solid #9eb1cb; border-radius: 8px; background: #fff; }
+.admin-form textarea { resize: vertical; }
+.admin-form :is(input, textarea):focus-visible { outline: 2px solid #0057d9; outline-offset: 2px; }
+.admin-alert, .admin-success { padding: 10px 12px; border-radius: 8px; }
+.admin-alert { background: #fff0ec; color: #83271a; }
+.admin-success { background: #e3f5eb; color: #185237; margin-bottom: 12px; }
+.admin-muted, .admin-lead time { color: #465d7b; }
+.admin-lead + .admin-lead { border-top: 1px solid #d5e1ef; }
+.admin-lead summary { display: list-item; cursor: pointer; padding: 14px 0; overflow-wrap: anywhere; }
+.admin-lead summary time { display: inline-block; margin-left: 12px; font-size: .9rem; }
+.admin-lead dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 12px 20px; padding: 4px 0 18px; overflow-wrap: anywhere; }
+.admin-lead dd a, .admin-back { color: #004cb7; text-decoration: underline; }
+.admin-lead-wide { grid-column: 1 / -1; }
+.admin-pagination { margin-top: 16px; }
+
+@media (max-width: 650px) {
+  .admin-content-grid { grid-template-columns: 1fr; }
+  .admin-sections { display: flex; flex-wrap: wrap; }
+  .admin-lead summary time { display: block; margin-left: 0; }
+}
