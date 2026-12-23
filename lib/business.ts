@@ -1,6 +1,6 @@
 const confirmed = process.env.NEXT_PUBLIC_LAUNCH_CONFIRMED === "true";
 const name = process.env.NEXT_PUBLIC_BUSINESS_NAME?.trim() || "";
-const phone = process.env.NEXT_PUBLIC_BUSINESS_PHONE?.trim() || "+18562062151";
+const phone = (process.env.NEXT_PUBLIC_BUSINESS_PHONE?.trim() || "+18562062151").replace(/[\s().-]/g, "");
 const validPhone = /^\+1\d{10}$/.test(phone);
 const address = process.env.NEXT_PUBLIC_BUSINESS_ADDRESS?.trim() || "";
 const email = process.env.NEXT_PUBLIC_BUSINESS_EMAIL?.trim() || "";
@@ -9,5 +9,5 @@ const url = process.env.NEXT_PUBLIC_SITE_URL || "";
 const ready = confirmed && !!(name && address && email && validPhone && areas.length && /^https:\/\//.test(url));
 export const business = {name:ready?name:"[Business name]", phone:validPhone?phone:"",address:ready?address:"[Verified business address]",email:ready?email:"[Business email]",areas:ready?areas:[],url,ready,gtm:process.env.NEXT_PUBLIC_GTM_ID || "",ga:process.env.NEXT_PUBLIC_GA4_ID || ""};
 export const brandName = business.ready ? business.name : "Sheridan Printer Repair";
-export const phoneLabel = business.phone.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, "($1) $2-$3");
+export const phoneLabel = business.phone.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, "+1 ($1) $2-$3");
 export const proposedAreas=["Sheridan","Big Horn","Ranchester","Dayton","Story","Buffalo","Clearmont"];

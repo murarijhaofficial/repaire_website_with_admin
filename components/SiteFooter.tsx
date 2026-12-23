@@ -5,6 +5,8 @@ import { SiteBrand } from "./SiteBrand";
 
 export async function SiteFooter() {
   const [hero, copy] = await Promise.all([publishedContent("hero"), publishedContent("request")]);
+  const mapLocation = business.ready ? business.address : hero.location;
+  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapLocation)}`;
 
   return (
     <footer className="site-footer">
@@ -12,7 +14,11 @@ export async function SiteFooter() {
         <div className="footer-identity">
           <SiteBrand href="/#page-top" tagline={copy.brandNote} />
           <p>{copy.footer}</p>
-          {!business.ready && <span className="footer-location"><MapPin size={16} aria-hidden="true" />{hero.location}</span>}
+          {!business.ready && (
+            <a className="footer-location" href={mapUrl}>
+              <MapPin size={16} aria-hidden="true" />View service area on map: {mapLocation}
+            </a>
+          )}
         </div>
 
         <nav className="footer-links" aria-labelledby="footer-services">
@@ -33,7 +39,7 @@ export async function SiteFooter() {
               {business.ready && (
                 <>
                   <a href={`mailto:${business.email}`}><Mail size={16} aria-hidden="true" />{business.email}</a>
-                  <span><MapPin size={16} aria-hidden="true" />{business.address}</span>
+                  <a href={mapUrl}><MapPin size={16} aria-hidden="true" />View on map: {mapLocation}</a>
                 </>
               )}
             </address>
