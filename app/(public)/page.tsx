@@ -8,6 +8,7 @@ import { MobileNavigation } from "../../components/MobileNavigation";
 import { SiteBrand } from "../../components/SiteBrand";
 import { business, phoneLabel } from "../../lib/business";
 import { contentItems } from "../../lib/content-fields";
+import { enquiryConfig } from "../../lib/enquiry-config";
 import { publishedContent } from "../../lib/site-content";
 
 
@@ -93,7 +94,6 @@ export default async function Home() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       )}
       <a className="skip-link" href="#main">Skip to content</a>
-      {!business.ready && <div className="preview-notice">Site preview · Service requests are disabled.</div>}
       <header className="header">
         <div className="container nav">
           <SiteBrand href="#page-top" tagline={request.brandNote} />
@@ -243,7 +243,7 @@ export default async function Home() {
                 </address>
               )}
             </div>
-            <EnquiryForm heading={request.formHeading} quoteLabel={hero.cta} />
+            <EnquiryForm heading={request.formHeading} quoteLabel={hero.cta} siteKey={enquiryConfig()?.siteKey} />
           </div>
         </section>
       </main>

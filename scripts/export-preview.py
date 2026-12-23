@@ -24,7 +24,17 @@ script="""
 <script>
 document.addEventListener('click', e => {const link=e.target.closest('[data-dialog]');if(link){e.preventDefault();document.getElementById(link.dataset.dialog).showModal();}const nav=e.target.closest('.mobile-menu a');if(nav)nav.closest('details').open=false;});
 const form=document.querySelector('.enquiry');
-form.addEventListener('submit', e => { e.preventDefault();const values=new FormData(form);let node=form.querySelector('.form-status');if(!node){node=document.createElement('p');node.className='form-status';node.setAttribute('role','status');form.insertBefore(node,form.querySelector('button[type=submit]'))}
+const fields=form.querySelector('.enquiry-fields');
+const submit=form.querySelector('button[type=submit]');
+const status=form.querySelector('.form-status');
+form.querySelector('[data-enquiry-unavailable]')?.remove();
+form.querySelector('noscript')?.remove();
+form.querySelector('.form-note').textContent='Use sample details to test the form.';
+submit.querySelector('span').textContent='Test service request';
+fields.hidden=false;
+fields.disabled=false;
+submit.disabled=false;
+form.addEventListener('submit', e => { e.preventDefault();const values=new FormData(form);const node=status;node.hidden=false;
 const phone=String(values.get('phone')).trim();const digits=phone.replace(/\\D/g,'');if(!/^[+\\d(). -]{10,22}$/.test(phone)||digits.length<10||digits.length>15){node.textContent='Please enter a valid phone number.';return}
 if(String(values.get('issue')).trim().length<10||String(values.get('name')).trim().length<2||String(values.get('company')).trim().length<2){node.textContent='Please enter valid contact and issue details.';return}
 if(values.get('website')){node.textContent='Request rejected.';return}node.textContent='Preview successful: your sample request passed validation. No information was sent or stored.';node.scrollIntoView({block:'nearest',behavior:'smooth'});
