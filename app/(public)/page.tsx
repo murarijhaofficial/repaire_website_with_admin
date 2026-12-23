@@ -236,11 +236,15 @@ export default async function Home() {
             <div>
               <h2>{request.heading}</h2>
               <p>{request.intro}</p>
-              {business.ready && (
+              {(business.phone || business.ready) && (
                 <address className="contact-lines">
-                  <a href={"tel:" + business.phone}><Phone size={20} aria-hidden="true" />{phoneLabel}</a>
-                  <a href={"mailto:" + business.email}><Mail size={20} aria-hidden="true" />{business.email}</a>
-                  <span><MapPin size={20} aria-hidden="true" />{business.address}</span>
+                  {business.phone && <a href={"tel:" + business.phone}><Phone size={20} aria-hidden="true" />{phoneLabel}</a>}
+                  {business.ready && (
+                    <>
+                      <a href={"mailto:" + business.email}><Mail size={20} aria-hidden="true" />{business.email}</a>
+                      <span><MapPin size={20} aria-hidden="true" />{business.address}</span>
+                    </>
+                  )}
                 </address>
               )}
             </div>

@@ -27,11 +27,15 @@ export async function SiteFooter() {
 
         <div className="footer-contact">
           <h2>Service enquiries</h2>
-          {business.ready && (
+          {(business.phone || business.ready) && (
             <address className="footer-contact-details">
-              <a href={`tel:${business.phone}`}><Phone size={16} aria-hidden="true" />{phoneLabel}</a>
-              <a href={`mailto:${business.email}`}><Mail size={16} aria-hidden="true" />{business.email}</a>
-              <span><MapPin size={16} aria-hidden="true" />{business.address}</span>
+              {business.phone && <a href={`tel:${business.phone}`}><Phone size={16} aria-hidden="true" />{phoneLabel}</a>}
+              {business.ready && (
+                <>
+                  <a href={`mailto:${business.email}`}><Mail size={16} aria-hidden="true" />{business.email}</a>
+                  <span><MapPin size={16} aria-hidden="true" />{business.address}</span>
+                </>
+              )}
             </address>
           )}
           <a className="btn primary" href="/#request">{hero.cta}<ArrowRight size={18} aria-hidden="true" /></a>
