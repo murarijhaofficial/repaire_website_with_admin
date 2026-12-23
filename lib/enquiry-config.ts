@@ -1,11 +1,10 @@
 import "server-only";
-import { business } from "./business";
-
 export function enquiryConfig() {
   const databaseUrl = process.env.DATABASE_URL;
-  const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+  const secret = process.env.TURNSTILE_SECRET_KEY;
 
-  if (!business.ready || !business.turnstile || !databaseUrl || !turnstileSecret) return null;
+  if (!databaseUrl || Boolean(siteKey) !== Boolean(secret)) return null;
 
-  return { databaseUrl, turnstileSecret, siteKey: business.turnstile };
+  return { databaseUrl, turnstile: siteKey && secret ? { siteKey, secret } : null };
 }

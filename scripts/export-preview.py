@@ -31,7 +31,6 @@ form.querySelector('[data-enquiry-unavailable]')?.remove();
 form.querySelector('noscript')?.remove();
 form.querySelector('.form-note').textContent='Use sample details to test the form.';
 submit.querySelector('span').textContent='Test service request';
-fields.hidden=false;
 fields.disabled=false;
 submit.disabled=false;
 form.addEventListener('submit', e => { e.preventDefault();const values=new FormData(form);const node=status;node.hidden=false;

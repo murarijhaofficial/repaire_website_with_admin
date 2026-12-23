@@ -57,6 +57,7 @@ const equipmentIcons = [Printer, ScanLine, Barcode, Printer];
 const stepIcons = [ClipboardList, FileSearch, Check];
 
 export default async function Home() {
+  const enquiry = enquiryConfig();
   const [hero, services, equipment, steps, areas, faq, request] = await Promise.all([
     publishedContent("hero"), publishedContent("services"), publishedContent("equipment"),
     publishedContent("steps"), publishedContent("areas"), publishedContent("faqs"), publishedContent("request"),
@@ -243,7 +244,12 @@ export default async function Home() {
                 </address>
               )}
             </div>
-            <EnquiryForm heading={request.formHeading} quoteLabel={hero.cta} siteKey={enquiryConfig()?.siteKey} />
+            <EnquiryForm
+              heading={request.formHeading}
+              quoteLabel={hero.cta}
+              available={Boolean(enquiry)}
+              siteKey={enquiry?.turnstile?.siteKey}
+            />
           </div>
         </section>
       </main>

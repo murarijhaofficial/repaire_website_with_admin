@@ -24,10 +24,12 @@ const verificationError = "Verification could not load. Refresh the page to try 
 export function EnquiryForm({
   heading,
   quoteLabel,
+  available,
   siteKey,
 }: {
   heading: string;
   quoteLabel: string;
+  available: boolean;
   siteKey?: string;
 }) {
   const router = useRouter();
@@ -79,7 +81,7 @@ export function EnquiryForm({
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (busy || !siteKey || !token) return;
+    if (busy || !available || (siteKey && !token)) return;
 
     setStatus("");
     const form = event.currentTarget;
@@ -96,7 +98,7 @@ export function EnquiryForm({
       ...Object.fromEntries(data),
       businessOnly: data.get("businessOnly") === "on",
       consent: data.get("consent") === "on",
-      token,
+      token: siteKey ? token : undefined,
       attribution,
     });
 
@@ -140,10 +142,10 @@ export function EnquiryForm({
   }
 
   return (
-    <form className="enquiry" method="post" onSubmit={submit}>
+    <form className="enquiry" method="post" action="/api/enquiry" onSubmit={submit}>
       <h3>{heading}</h3>
-      {!siteKey && <p data-enquiry-unavailable>Online service requests are currently unavailable.</p>}
-      <fieldset className="enquiry-fields" hidden={!siteKey} disabled={!siteKey}>
+      {!available && <p data-enquiry-unavailable>Online service requests are currently unavailable.</p>}
+      <fieldset className="enquiry-fields" disabled={!available}>
         <div className="form-grid">
           <label>Full name<input name="name" required minLength={2} maxLength={100} autoComplete="name" placeholder="Jane Smith" /></label>
           <label>Company name<input name="company" required minLength={2} maxLength={160} autoComplete="organization" placeholder="Your business" /></label>
@@ -170,13 +172,13 @@ export function EnquiryForm({
               onError={() => setVerificationStatus(verificationError)}
             />
             <div ref={widget} />
-            <noscript>Enable JavaScript to complete verification and send your request.</noscript>
           </>
         )}
+        <noscript>Enable JavaScript to send your request.</noscript>
         <p role="status" className="form-status" hidden={!status && !verificationStatus}>
           {status || verificationStatus}
         </p>
-        <button className="btn primary full" type="submit" disabled={busy || !token}>
+        <button className="btn primary full" type="submit" disabled={busy || Boolean(siteKey && !token)}>
           <span>{busy ? "Submitting…" : quoteLabel}</span><ArrowRight size={19} aria-hidden="true" />
         </button>
         <small className="form-note"><LockKeyhole size={14} aria-hidden="true" />No payment required to request a quote.</small>
