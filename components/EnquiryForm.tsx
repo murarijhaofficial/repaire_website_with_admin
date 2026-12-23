@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, LockKeyhole } from "lucide-react";
 import Script from "next/script";
-import { equipment, enquirySchema } from "../lib/validation";
+import { equipment, enquirySchema, phoneMaxLength, phonePattern } from "../lib/validation";
 import { recordEvent } from "./Analytics";
 
 const fieldErrors: Record<string, string> = {
@@ -34,6 +34,7 @@ export function EnquiryForm({
 }) {
   const router = useRouter();
   const [status, setStatus] = useState("");
+  const [phone, setPhone] = useState("");
   const [busy, setBusy] = useState(false);
   const [token, setToken] = useState("");
   const [loaded, setLoaded] = useState(false);
@@ -150,7 +151,24 @@ export function EnquiryForm({
           <label>Full name<input name="name" required minLength={2} maxLength={100} autoComplete="name" placeholder="Jane Smith" /></label>
           <label>Company name<input name="company" required minLength={2} maxLength={160} autoComplete="organization" placeholder="Your business" /></label>
           <label>Business email<input type="email" name="email" maxLength={254} required autoComplete="email" placeholder="jane@company.com" /></label>
-          <label>Phone number<input type="tel" name="phone" required maxLength={22} autoComplete="tel" placeholder="(307) 555-0100" /></label>
+          <label>
+            Phone number
+            <input
+              type="tel"
+              name="phone"
+              autoComplete="tel"
+              placeholder="+1 (307) 555-0100"
+              required
+              maxLength={phoneMaxLength}
+              pattern={phonePattern}
+              title="Use 10 to 15 digits with an optional leading + for the country code."
+              value={phone}
+              onChange={event => {
+                const value = event.target.value;
+                if (/^ *\+?[0-9(). -]*$/.test(value)) setPhone(value);
+              }}
+            />
+          </label>
           <label>Service ZIP code<input name="zip" required pattern="[0-9]{5}(-[0-9]{4})?" inputMode="numeric" autoComplete="postal-code" placeholder="82801" /></label>
           <label>
             Equipment type
